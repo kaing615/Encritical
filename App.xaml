@@ -1,0 +1,29 @@
+<Application
+    x:Class="Encritical.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    xmlns:local="using:Encritical">
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <ResourceDictionary.MergedDictionaries>
+                <controls:XamlControlsResources />
+            </ResourceDictionary.MergedDictionaries>
+
+            <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+            <x:Double x:Key="TabViewItemAddButtonFontSize">14</x:Double>
+
+            <SolidColorBrush x:Key="SystemControlAcrylicWindowBrush" Color="#CC1F2937"/>
+            <SolidColorBrush x:Key="SystemControlAcrylicElementMediumHighBrush" Color="#26000000"/>
+            <SolidColorBrush x:Key="SystemControlAcrylicElementMediumBrush" Color="#15000000"/>
+
+            <SolidColorBrush x:Key="TabViewButtonBackground" Color="#00000000"/>
+            <SolidColorBrush x:Key="TabViewBackground" Color="#00000000"/>
+            <SolidColorBrush x:Key="TabViewSelectedBackground" Color="#FFDDDDDD"/>
+            <SolidColorBrush x:Key="TabViewButtonForeground" Color="#FF000000"/>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

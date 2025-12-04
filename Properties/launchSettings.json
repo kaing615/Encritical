@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Encritical (Package)": {
+      "commandName": "MsixPackage",
+      "nativeDebugging": true
+    },
+    "Encritical (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
