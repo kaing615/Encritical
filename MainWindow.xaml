@@ -5,6 +5,7 @@
     xmlns:local="using:Encritical"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
     mc:Ignorable="d">
 
     <Grid>
@@ -17,53 +18,65 @@
             </Storyboard>
         </Grid.Resources>
 
-        <NavigationView x:Name="NavView"
-                        PaneDisplayMode="Left"
-                        IsBackButtonVisible="Collapsed"
-                        IsSettingsVisible="False"
-                        SelectionChanged="NavView_SelectionChanged"
-                        OpenPaneLength="220">
+        <muxc:NavigationView x:Name="NavView"
+                             PaneDisplayMode="Left"
+                             IsBackButtonVisible="Collapsed"
+                             IsSettingsVisible="False"
+                             SelectionChanged="NavView_SelectionChanged"
+                             OpenPaneLength="220">
 
-            <NavigationView.PaneHeader>
+            <muxc:NavigationView.PaneHeader>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="10">
                     <TextBlock Text="Encritical" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
                 </StackPanel>
-            </NavigationView.PaneHeader>
+            </muxc:NavigationView.PaneHeader>
 
-            <NavigationView.MenuItems>
-                <NavigationViewItem x:Name="NV_Dashboard" Content="Bảng điều khiển" Tag="dashboard">
-                    <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Home"/>
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
+            <muxc:NavigationView.MenuItems>
+                <muxc:NavigationViewItem x:Name="NV_Dashboard" Content="Bảng điều khiển" Tag="dashboard">
+                    <muxc:NavigationViewItem.Icon>
+                        <muxc:SymbolIcon Symbol="Home"/>
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
 
-                <NavigationViewItem x:Name="NV_Playfair" Content="Mã Playfair" Tag="playfair">
-                    <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Library"/>
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
+                <muxc:NavigationViewItem x:Name="NV_Playfair" Content="Mã Playfair" Tag="playfair">
+                    <muxc:NavigationViewItem.Icon>
+                        <muxc:SymbolIcon Symbol="Library"/>
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
 
-                <NavigationViewItem x:Name="NV_RSA" Content="RSA" Tag="rsa">
-                    <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Contact"/>
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
+                <muxc:NavigationViewItem x:Name="NV_RSA" Content="RSA" Tag="rsa">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE1F7;" FontFamily="Segoe MDL2 Assets"/>
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
 
-                <NavigationViewItem x:Name="NV_About" Content="Giới thiệu" Tag="about">
-                    <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Help"/>
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-            </NavigationView.MenuItems>
+                <muxc:NavigationViewItem x:Name="NV_Vigenere" Content="Vigenère" Tag="vigenere">
+                    <muxc:NavigationViewItem.Icon>
+                        <muxc:SymbolIcon Symbol="Bookmarks"/>
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
 
-            <NavigationView.Content>
+                <muxc:NavigationViewItem x:Name="NV_Caesar" Content="Caesar" Tag="caesar">
+                    <muxc:NavigationViewItem.Icon>
+                        <muxc:SymbolIcon Symbol="Rotate"/>
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+
+                <muxc:NavigationViewItem x:Name="NV_About" Content="Giới thiệu" Tag="about">
+                    <muxc:NavigationViewItem.Icon>
+                        <muxc:SymbolIcon Symbol="Help"/>
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+            </muxc:NavigationView.MenuItems>
+
+            <muxc:NavigationView.Content>
                 <Grid x:Name="ContentRoot" Padding="18">
 
                     <Grid x:Name="Page_Dashboard" Visibility="Visible">
                         <StackPanel Spacing="20">
                             <StackPanel>
                                 <TextBlock Text="Chào mừng đến với Encritical" FontSize="30" FontWeight="Bold"/>
-                                <TextBlock Text="Bộ công cụ mã hóa: Playfair &amp; RSA" Opacity="0.7" Margin="0,6,0,0"/>
+                                <TextBlock Text="Bộ công cụ mã hóa: Playfair &amp; RSA &amp; Vigenère &amp; Caesar." Opacity="0.7" Margin="0,6,0,0"/>
                             </StackPanel>
 
                             <Grid ColumnSpacing="18">
@@ -75,7 +88,7 @@
                                 <Border Grid.Column="0" Padding="18" CornerRadius="12" Background="{ThemeResource SystemControlAcrylicWindowBrush}">
                                     <StackPanel Spacing="10">
                                         <StackPanel Orientation="Horizontal" Spacing="10">
-                                            <SymbolIcon Symbol="Library" Width="36" Height="36"/>
+                                            <muxc:SymbolIcon Symbol="Library" Width="36" Height="36"/>
                                             <TextBlock Text="Mã Playfair" FontSize="20" FontWeight="SemiBold"/>
                                         </StackPanel>
                                         <TextBlock Text="Mã hóa cặp ký tự — thuật toán cổ điển dùng để học." Opacity="0.7"/>
@@ -86,7 +99,7 @@
                                 <Border Grid.Column="1" Padding="18" CornerRadius="12" Background="{ThemeResource SystemControlAcrylicWindowBrush}">
                                     <StackPanel Spacing="10">
                                         <StackPanel Orientation="Horizontal" Spacing="10">
-                                            <SymbolIcon Symbol="Contact" Width="36" Height="36"/>
+                                            <FontIcon Glyph="&#xE1F7;" FontFamily="Segoe MDL2 Assets"/>
                                             <TextBlock Text="RSA" FontSize="20" FontWeight="SemiBold"/>
                                         </StackPanel>
                                         <TextBlock Text="Mã hóa bất đối xứng — sinh khóa, mã hóa/giải mã." Opacity="0.7"/>
@@ -94,50 +107,102 @@
                                     </StackPanel>
                                 </Border>
                             </Grid>
+
+                            <Grid ColumnSpacing="18">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Padding="18" CornerRadius="12" Background="{ThemeResource SystemControlAcrylicWindowBrush}">
+                                    <StackPanel Spacing="10">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <muxc:SymbolIcon Symbol="Bookmarks" Width="36" Height="36"/>
+                                            <TextBlock Text="Mã Vigenère" FontSize="20" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                        <TextBlock Text="Mã hóa đa bảng — thuật toán cổ điển dựa trên khóa chữ." Opacity="0.7"/>
+                                        <Button Content="Mở Vigenère" Click="OpenVigenere_Click" Margin="0,10,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="1" Padding="18" CornerRadius="12" Background="{ThemeResource SystemControlAcrylicWindowBrush}">
+                                    <StackPanel Spacing="10">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <muxc:SymbolIcon Symbol="Rotate" Width="36" Height="36"/>
+                                            <TextBlock Text="Caesar" FontSize="20" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                        <TextBlock Text="Mã dịch chuyển ký tự — thuật toán cổ điển dễ hiểu." Opacity="0.7"/>
+                                        <Button Content="Mở Caesar" Click="OpenCaesar_Click" Margin="0,10,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
                         </StackPanel>
                     </Grid>
 
-                    <Grid x:Name="Page_Playfair" Visibility="Collapsed" Opacity="0" RenderTransformOrigin="0.5,0.0">
+                    <Grid x:Name="Page_Playfair" Visibility="Collapsed" Opacity="0" RenderTransformOrigin="0.5,0.0" Padding="16">
                         <Grid.RenderTransform>
                             <TranslateTransform Y="0"/>
                         </Grid.RenderTransform>
 
+                        <Grid.Resources>
+                            <Style x:Key="CardStyle" TargetType="Border">
+                                <Setter Property="Background" Value="{ThemeResource SystemControlAcrylicElementMediumHighBrush}"/>
+                                <Setter Property="CornerRadius" Value="12"/>
+                                <Setter Property="Padding" Value="14"/>
+                                <Setter Property="Margin" Value="0"/>
+                            </Style>
+
+                            <Style x:Key="InputBox" TargetType="TextBox">
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="10"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="FontSize" Value="16"/>
+                                <Setter Property="MinHeight" Value="42"/>
+                            </Style>
+
+                            <Style x:Key="PrimaryButton" TargetType="Button">
+                                <Setter Property="Padding" Value="12,8"/>
+                                <Setter Property="FontSize" Value="15"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Style>
+                        </Grid.Resources>
+
                         <ScrollViewer>
-                            <StackPanel Spacing="18" MaxWidth="980">
+                            <StackPanel Spacing="18" HorizontalAlignment="Stretch">
+
                                 <StackPanel>
-                                    <TextBlock Text="Mã Playfair" FontSize="28" FontWeight="Bold"/>
-                                    <TextBlock Text="Nhập khóa (Key) và văn bản, bấm Mã hóa để xem." Opacity="0.7"/>
+                                    <TextBlock Text="Mã Playfair" FontSize="30" FontWeight="Bold"/>
+                                    <TextBlock Text="Nhập khóa (Key) và văn bản, bấm Mã hóa để xem." FontSize="14" Opacity="0.75"/>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}" CornerRadius="8" Padding="8">
-                                        <TextBox x:Name="PF_Key" PlaceholderText="Ví dụ: HELLO" Width="360" BorderThickness="0"/>
+                                    <Border Style="{StaticResource CardStyle}">
+                                        <TextBox x:Name="PF_Key" PlaceholderText="Ví dụ: HELLO" Width="360" Style="{StaticResource InputBox}"/>
                                     </Border>
 
-                                    <Button Content="Mã hóa" Click="PF_Encrypt_Click" Padding="12,8"/>
-                                    <Button Content="Giải mã" Click="PF_Decrypt_Click" Padding="12,8"/>
-                                    <Button Content="Xóa" Click="PF_Clear_Click" Padding="12,8"/>
+                                    <Button Style="{StaticResource PrimaryButton}" Content="Mã hóa" Click="PF_Encrypt_Click"/>
+                                    <Button Style="{StaticResource PrimaryButton}" Content="Giải mã" Click="PF_Decrypt_Click"/>
+                                    <Button Style="{StaticResource PrimaryButton}" Content="Xóa" Click="PF_Clear_Click"/>
                                 </StackPanel>
 
                                 <Grid ColumnSpacing="18">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="2*" />
-                                        <ColumnDefinition Width="1.3*" />
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="1.3*"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <StackPanel Grid.Column="0" Spacing="12">
-                                        <TextBlock Text="Plaintext / Cipher (Văn bản)" FontWeight="SemiBold"/>
-                                        <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}" CornerRadius="8" Padding="8">
-                                            <TextBox x:Name="PF_Input" AcceptsReturn="True" Height="140" TextWrapping="Wrap" BorderThickness="0"/>
+                                    <StackPanel Grid.Column="0" Spacing="14">
+                                        <TextBlock Text="Plaintext / Cipher (Văn bản)" FontWeight="SemiBold" FontSize="16"/>
+                                        <Border Style="{StaticResource CardStyle}">
+                                            <TextBox x:Name="PF_Input" Style="{StaticResource InputBox}" AcceptsReturn="True" Height="160" TextWrapping="Wrap"/>
                                         </Border>
 
-                                        <TextBlock Text="Kết quả" FontWeight="SemiBold"/>
-                                        <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}" CornerRadius="8" Padding="8">
-                                            <TextBox x:Name="PF_Output" AcceptsReturn="True" Height="160" TextWrapping="Wrap" BorderThickness="0" IsReadOnly="True"/>
+                                        <TextBlock Text="Kết quả" FontWeight="SemiBold" FontSize="16"/>
+                                        <Border Style="{StaticResource CardStyle}">
+                                            <TextBox x:Name="PF_Output" Style="{StaticResource InputBox}" AcceptsReturn="True" Height="180" TextWrapping="Wrap" IsReadOnly="True"/>
                                         </Border>
 
-                                        <TextBlock Text="Các bước (step-by-step)" FontWeight="SemiBold"/>
-                                        <Border Background="{ThemeResource SystemControlAcrylicElementMediumBrush}" CornerRadius="8" Padding="8" Height="220">
+                                        <TextBlock Text="Các bước (step-by-step)" FontWeight="SemiBold" FontSize="16"/>
+                                        <Border Style="{StaticResource CardStyle}" Height="240">
                                             <ScrollViewer>
                                                 <StackPanel x:Name="PF_Steps" Spacing="6"/>
                                             </ScrollViewer>
@@ -145,8 +210,8 @@
                                     </StackPanel>
 
                                     <StackPanel Grid.Column="1" Spacing="12">
-                                        <TextBlock Text="Bảng 5×5 (I = J)" FontWeight="SemiBold"/>
-                                        <Grid x:Name="PF_Table" Width="340" Background="Transparent" SizeChanged="PF_Table_SizeChanged">
+                                        <TextBlock Text="Bảng 5×5 (I = J)" FontWeight="SemiBold" FontSize="16"/>
+                                        <Grid x:Name="PF_Table" Width="360" Height="360" Background="Transparent">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="*"/>
@@ -161,141 +226,434 @@
                         </ScrollViewer>
                     </Grid>
 
-                    <Grid x:Name="Page_RSA" Visibility="Collapsed" Opacity="0" RenderTransformOrigin="0.5,0.0">
+                    <Grid x:Name="Page_RSA" Visibility="Collapsed" Opacity="0" RenderTransformOrigin="0.5,0.0" Padding="16">
                         <Grid.RenderTransform>
                             <TranslateTransform Y="0"/>
                         </Grid.RenderTransform>
 
+                        <Grid.Resources>
+                            <Style x:Key="CardStyle" TargetType="Border">
+                                <Setter Property="Background" Value="{ThemeResource SystemControlAcrylicElementMediumHighBrush}"/>
+                                <Setter Property="CornerRadius" Value="12"/>
+                                <Setter Property="Padding" Value="14"/>
+                            </Style>
+
+                            <Style x:Key="InputBox" TargetType="TextBox">
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="10"/>
+                                <Setter Property="FontSize" Value="16"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="MinHeight" Value="42"/>
+                            </Style>
+
+                            <Style x:Key="PrimaryButton" TargetType="Button">
+                                <Setter Property="Padding" Value="12,8"/>
+                                <Setter Property="FontSize" Value="15"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Style>
+                        </Grid.Resources>
+
                         <ScrollViewer>
-                            <Border Grid.Column="1" MaxWidth="980" HorizontalAlignment="Center" Background="Transparent" Padding="0">
-                                <StackPanel Spacing="18">
-                                    <StackPanel>
-                                        <TextBlock Text="RSA" FontSize="32" FontWeight="Bold"/>
-                                        <TextBlock Text="Sinh khóa và mã hóa/giải mã (demo)." Opacity="0.8" Margin="0,6,0,0"/>
-                                    </StackPanel>
+                            <StackPanel Spacing="20" HorizontalAlignment="Stretch">
 
-                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                        <TextBlock Text="Kích thước khóa (bits):" VerticalAlignment="Center"/>
-                                        <ComboBox x:Name="RSA_Bits" Width="600" SelectedIndex="0">
-                                            <ComboBoxItem Content="512"/>
-                                            <ComboBoxItem Content="1024"/>
-                                            <ComboBoxItem Content="2048"/>
-                                        </ComboBox>
+                                <TextBlock Text="RSA" FontSize="32" FontWeight="Bold"/>
+                                <TextBlock Text="Sinh khóa và mã hóa/giải mã (demo)." FontSize="14" Opacity="0.75"/>
 
-                                        <Button x:Name="RSA_Generate" Content="Tạo khóa" Click="RSA_Generate_Click" Padding="12,6"/>
-                                        <ProgressRing x:Name="RSA_Progress" IsActive="False" Width="20" Height="20" Visibility="Collapsed" Margin="6,0,0,0"/>
-                                        <TextBlock x:Name="RSA_Status" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
-                                    </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <TextBlock Text="Kích thước khóa (bits):" VerticalAlignment="Center"/>
+                                    <ComboBox x:Name="RSA_Bits" Width="220" SelectedIndex="0">
+                                        <ComboBoxItem Content="512"/>
+                                        <ComboBoxItem Content="1024"/>
+                                        <ComboBoxItem Content="2048"/>
+                                    </ComboBox>
 
-                                    <StackPanel>
-                                        <TextBlock Text="Public (e)" Margin="0,4,0,6"/>
-                                        <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}"
-                                                CornerRadius="10" Padding="12"
-                                                MinWidth="560">
-                                            <TextBox x:Name="RSA_E" IsReadOnly="True" PlaceholderText="65537"
-                                                     BorderThickness="0" HorizontalAlignment="Stretch"
-                                                     MinHeight="36"/>
-                                        </Border>
-
-                                        <TextBlock Text="Private (d)" Margin="0,10,0,6"/>
-                                        <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}"
-                                                CornerRadius="10" Padding="12"
-                                                MinWidth="560">
-                                            <TextBox x:Name="RSA_D" IsReadOnly="True" BorderThickness="0"
-                                                     TextWrapping="Wrap" HorizontalAlignment="Stretch"
-                                                     MinHeight="40"/>
-                                        </Border>
-
-                                        <TextBlock Text="Modulus (n)" Margin="0,10,0,6"/>
-                                        <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}"
-                                                CornerRadius="10" Padding="12"
-                                                MinWidth="560">
-                                            <TextBox x:Name="RSA_N" Height="140" TextWrapping="Wrap"
-                                                     IsReadOnly="True" BorderThickness="0"
-                                                     MinHeight="120" HorizontalAlignment="Stretch"/>
-                                        </Border>
-
-                                        <TextBlock Text="Plaintext (văn bản)" Margin="0,10,0,6"/>
-                                        <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}"
-                                                CornerRadius="10" Padding="12"
-                                                MinWidth="560">
-                                            <TextBox x:Name="RSA_Plain" Height="120" AcceptsReturn="True"
-                                                     BorderThickness="0" TextWrapping="Wrap"
-                                                     HorizontalAlignment="Stretch"/>
-                                        </Border>
-
-                                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
-                                            <Button Content="Mã hóa → Base64" Click="RSA_Encrypt_Click"/>
-                                            <Button Content="Giải mã từ Base64" Click="RSA_Decrypt_Click"/>
-                                            <Button Content="Xóa" Click="RSA_Clear_Click"/>
-                                        </StackPanel>
-
-                                        <TextBlock Text="Cipher (base64)" Margin="0,12,0,6"/>
-                                        <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}"
-                        CornerRadius="10" Padding="12"
-                        MinWidth="560">
-                                            <TextBox x:Name="RSA_Cipher" Height="180" AcceptsReturn="True"
-                             TextWrapping="Wrap" BorderThickness="0"
-                             MinHeight="140" HorizontalAlignment="Stretch"/>
-                                        </Border>
-                                    </StackPanel>
+                                    <Button Style="{StaticResource PrimaryButton}" x:Name="RSA_Generate" Content="Tạo khóa" Click="RSA_Generate_Click"/>
+                                    <muxc:ProgressRing x:Name="RSA_Progress" Width="22" Height="22" Visibility="Collapsed"/>
                                 </StackPanel>
-                            </Border>
+
+                                <TextBlock Text="Public (e)" FontWeight="SemiBold" Margin="0,6,0,4"/>
+                                <Border Style="{StaticResource CardStyle}" MinWidth="600">
+                                    <TextBox x:Name="RSA_E" PlaceholderText="65537" Style="{StaticResource InputBox}" IsReadOnly="True"/>
+                                </Border>
+
+                                <TextBlock Text="Private (d)" FontWeight="SemiBold" Margin="0,10,0,4"/>
+                                <Border Style="{StaticResource CardStyle}" MinWidth="600">
+                                    <TextBox x:Name="RSA_D" Style="{StaticResource InputBox}" TextWrapping="Wrap" IsReadOnly="True" MinHeight="60"/>
+                                </Border>
+
+                                <TextBlock Text="Modulus (n)" FontWeight="SemiBold" Margin="0,10,0,4"/>
+                                <Border Style="{StaticResource CardStyle}" MinWidth="600">
+                                    <TextBox x:Name="RSA_N" Style="{StaticResource InputBox}" TextWrapping="Wrap" IsReadOnly="True" MinHeight="140"/>
+                                </Border>
+
+                                <TextBlock Text="Plaintext" FontWeight="SemiBold" Margin="0,10,0,4"/>
+                                <Border Style="{StaticResource CardStyle}" MinWidth="600">
+                                    <TextBox x:Name="RSA_Plain" Style="{StaticResource InputBox}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="120"/>
+                                </Border>
+
+                                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+                                    <Button Style="{StaticResource PrimaryButton}" Content="Mã hóa → Base64" Click="RSA_Encrypt_Click"/>
+                                    <Button Style="{StaticResource PrimaryButton}" Content="Giải mã từ Base64" Click="RSA_Decrypt_Click"/>
+                                    <Button Style="{StaticResource PrimaryButton}" Content="Xóa" Click="RSA_Clear_Click"/>
+                                </StackPanel>
+
+                                <TextBlock Text="Cipher (Base64)" FontWeight="SemiBold" Margin="0,12,0,4"/>
+                                <Border Style="{StaticResource CardStyle}" MinWidth="600">
+                                    <TextBox x:Name="RSA_Cipher" Style="{StaticResource InputBox}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="160"/>
+                                </Border>
+
+                            </StackPanel>
                         </ScrollViewer>
                     </Grid>
 
+                    <Grid x:Name="Page_Vigenere" Visibility="Collapsed" Opacity="0" RenderTransformOrigin="0.5,0.0" Padding="16">
+                        <Grid.RenderTransform>
+                            <TranslateTransform Y="0"/>
+                        </Grid.RenderTransform>
 
-                    <Grid x:Name="Page_About" Visibility="Collapsed">
-                        <StackPanel Spacing="20" HorizontalAlignment="Center" MaxWidth="700" Padding="40">
-                            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
-                                <SymbolIcon Symbol="Contact" />
-                                <TextBlock Text="Giới thiệu Encritical" FontSize="30" FontWeight="Bold"/>
+                        <Grid.Resources>
+
+                            <Style x:Key="CardStyle" TargetType="Border">
+                                <Setter Property="Background" Value="{ThemeResource SystemControlAcrylicElementMediumHighBrush}"/>
+                                <Setter Property="CornerRadius" Value="12"/>
+                                <Setter Property="Padding" Value="14"/>
+                                <Setter Property="Margin" Value="0"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                            </Style>
+
+                            <Style x:Key="InputBox" TargetType="TextBox">
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="10"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="FontSize" Value="16"/>
+                                <Setter Property="MinHeight" Value="42"/>
+                            </Style>
+
+                            <Style x:Key="PrimaryButton" TargetType="Button">
+                                <Setter Property="Padding" Value="12,8"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="FontSize" Value="15"/>
+                                <Setter Property="MinWidth" Value="90"/>
+                                <Setter Property="Margin" Value="0"/>
+                            </Style>
+
+                            <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                            </Style>
+
+                        </Grid.Resources>
+
+
+                        <ScrollViewer>
+                            <StackPanel Spacing="18" HorizontalAlignment="Stretch">
+                                <StackPanel Orientation="Horizontal" Spacing="16">
+                                    <StackPanel>
+                                        <TextBlock Text="Mã Vigenère" FontSize="30" FontWeight="Bold"/>
+                                        <TextBlock Text="Nhập khóa (Key) và văn bản, bấm Mã hóa / Giải mã." FontSize="14" Opacity="0.75"/>
+                                    </StackPanel>
+
+                                    <Border Style="{StaticResource CardStyle}" VerticalAlignment="Center" Margin="16,0,0,0">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" FontSize="18"/>
+                                            <TextBlock Text="Chỉ A–Z; giữ nguyên chữ hoa/chữ thường" FontSize="14" Opacity="0.95"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Spacing="22">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="Khóa (Key)" FontWeight="SemiBold" FontSize="16"/>
+
+                                        <Grid ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Grid.Column="0"
+                                                    Width="38" Height="38"
+                                                    Background="Transparent"
+                                                    CornerRadius="8"
+                                                    Padding="6"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,10,0">
+                                                <FontIcon Glyph="&#xE1F6;" FontFamily="Segoe MDL2 Assets"
+                                                          Opacity="0.85" FontSize="16"/>
+                                            </Border>
+
+                                            <TextBox Grid.Column="1"
+                                                     x:Name="Vigenere_Key"
+                                                     PlaceholderText="Ví dụ: KHOA"
+                                                     Style="{StaticResource InputBox}"
+                                                     HorizontalAlignment="Stretch"/>
+                                        </Grid>
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="Cách thực hiện (Vigenère)" FontWeight="SemiBold" FontSize="16"/>
+
+                                        <Border Style="{StaticResource CardStyle}">
+                                            <ScrollViewer Height="240" VerticalScrollBarVisibility="Auto">
+                                                <StackPanel Spacing="6">
+                                                    <TextBlock Text="1. Chuẩn bị" FontWeight="SemiBold" FontSize="15"/>
+                                                    <TextBlock Text="- Chọn key chỉ gồm chữ A–Z; ví dụ: KHOA." TextWrapping="Wrap" FontSize="15"/>
+
+                                                    <TextBlock Text="2. Mã hóa" FontWeight="SemiBold" Margin="0,8,0,0" FontSize="15"/>
+                                                    <TextBlock Text="- Lặp key, với mỗi ký tự: (P + K) mod 26 → cipher." TextWrapping="Wrap" FontSize="15"/>
+
+                                                    <TextBlock Text="3. Giải mã" FontWeight="SemiBold" Margin="0,8,0,0" FontSize="15"/>
+                                                    <TextBlock Text="- (C - K + 26) mod 26 → plaintext." TextWrapping="Wrap" FontSize="15"/>
+
+                                                    <TextBlock Text="4. Lưu ý" FontWeight="SemiBold" Margin="0,8,0,0" FontSize="15"/>
+                                                    <TextBlock Text="- Key không nên có số/ký tự đặc biệt." TextWrapping="Wrap" FontSize="15" Opacity="0.9"/>
+                                                </StackPanel>
+                                            </ScrollViewer>
+                                        </Border>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="1.4*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Spacing="12">
+                                        <TextBlock Text="Plaintext / Cipher (Văn bản)" FontSize="16" FontWeight="SemiBold"/>
+
+                                        <Border Style="{StaticResource CardStyle}">
+                                            <TextBox x:Name="Vigenere_Input"
+                                                     AcceptsReturn="True"
+                                                     Height="170"
+                                                     TextWrapping="Wrap"
+                                                     Style="{StaticResource InputBox}"/>
+                                        </Border>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+                                            <Button Style="{StaticResource PrimaryButton}" Click="Vigenere_Encrypt_Click">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" FontSize="16"/>
+                                                    <TextBlock Text="Mã hóa" FontSize="15"/>
+                                                </StackPanel>
+                                            </Button>
+
+                                            <Button Style="{StaticResource PrimaryButton}" Click="Vigenere_Decrypt_Click">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" FontSize="16"/>
+                                                    <TextBlock Text="Giải mã" FontSize="15"/>
+                                                </StackPanel>
+                                            </Button>
+
+                                            <Button Style="{StaticResource GhostButton}" Click="Vigenere_Clear_Click">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" FontSize="16"/>
+                                                    <TextBlock Text="Xóa" FontSize="15"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
+
+                                        <TextBlock Text="Kết quả" FontWeight="SemiBold" Margin="0,6,0,0" FontSize="16"/>
+
+                                        <Border Style="{StaticResource CardStyle}">
+                                            <TextBox x:Name="Vigenere_Output"
+                                                     AcceptsReturn="True"
+                                                     Height="200"
+                                                     TextWrapping="Wrap"
+                                                     Style="{StaticResource InputBox}"
+                                                     IsReadOnly="True"/>
+                                        </Border>
+
+                                        <TextBlock x:Name="Vigenere_Status"
+                                                   Text=""
+                                                   FontSize="14"
+                                                   Opacity="0.8"
+                                                   Margin="4,6,0,0"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Spacing="12">
+                                        <TextBlock Text="Hướng dẫn nhanh" FontSize="16" FontWeight="SemiBold"/>
+
+                                        <Border Style="{StaticResource CardStyle}">
+                                            <StackPanel Spacing="6">
+                                                <TextBlock Text="- Nhập khóa không chứa số hoặc ký tự đặc biệt." FontSize="15"/>
+                                                <TextBlock Text="- Giữ định dạng chữ hoa/chữ thường." FontSize="15"/>
+                                                <TextBlock Text="- Dùng 'Xóa' để làm trống cả input và output." FontSize="15"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Style="{StaticResource CardStyle}">
+                                            <StackPanel Spacing="6">
+                                                <TextBlock Text="Ví dụ" FontSize="16" FontWeight="SemiBold"/>
+                                                <TextBlock Text="Key: KHOA" FontSize="15" FontWeight="SemiBold"/>
+                                                <TextBlock Text="Plain: Hello Viet Nam" FontSize="15"/>
+                                                <TextBlock Text="Cipher: Rlzly Cwed Uom" FontSize="15"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
                             </StackPanel>
-
-                            <TextBlock Text="Ứng dụng Encritical được phát triển nhằm hỗ trợ học tập và mô phỏng các thuật toán mã hóa cơ bản như Playfair và RSA."
-                                       FontSize="16" TextAlignment="Center" Opacity="0.8" TextWrapping="Wrap"/>
-
-                            <TextBlock Text="Nhóm phát triển" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-
-                            <StackPanel Spacing="10">
-
-                                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                    <Border Width="42" Height="42" CornerRadius="21">
-                                        <Image Source="/Assets/team/tam.jpg"
-                                               Width="42" Height="42"
-                                               Stretch="UniformToFill"/>
-                                    </Border>
-                                    <TextBlock Text="Nguyễn Đình Tâm — 23521389"
-                                               FontSize="16" VerticalAlignment="Center"/>
-                                </StackPanel>
-
-                                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                    <Border Width="42" Height="42" CornerRadius="21">
-                                        <Image Source="/Assets/team/thang.jpg"
-                                               Width="42" Height="42"
-                                               Stretch="UniformToFill"/>
-                                    </Border>
-                                    <TextBlock Text="Huỳnh Lê Đại Thắng — 23521422"
-                                               FontSize="16" VerticalAlignment="Center"/>
-                                </StackPanel>
-
-                                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                    <Border Width="42" Height="42" CornerRadius="21">
-                                        <Image Source="/Assets/team/thai.jpg"
-                                               Width="42" Height="42"
-                                               Stretch="UniformToFill"/>
-                                    </Border>
-                                    <TextBlock Text="Bùi Ngọc Thái — 23521412"
-                                               FontSize="16" VerticalAlignment="Center"/>
-                                </StackPanel>
-
-                            </StackPanel>
-
-                        </StackPanel>
+                        </ScrollViewer>
                     </Grid>
 
+                    <Grid x:Name="Page_Caesar" Visibility="Collapsed" Opacity="0" RenderTransformOrigin="0.5,0.0" Padding="16">
+                        <Grid.RenderTransform>
+                            <TranslateTransform Y="0"/>
+                        </Grid.RenderTransform>
+
+                        <Grid.Resources>
+                            <Style x:Key="CardStyle" TargetType="Border">
+                                <Setter Property="Background" Value="{ThemeResource SystemControlAcrylicElementMediumHighBrush}"/>
+                                <Setter Property="CornerRadius" Value="12"/>
+                                <Setter Property="Padding" Value="14"/>
+                            </Style>
+
+                            <Style x:Key="InputBox" TargetType="TextBox">
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="10"/>
+                                <Setter Property="FontSize" Value="16"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="MinHeight" Value="42"/>
+                            </Style>
+
+                            <Style x:Key="PrimaryButton" TargetType="Button">
+                                <Setter Property="Padding" Value="12,8"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="FontSize" Value="15"/>
+                            </Style>
+                        </Grid.Resources>
+
+                        <ScrollViewer>
+                            <StackPanel Spacing="18" HorizontalAlignment="Stretch">
+                                <StackPanel>
+                                    <TextBlock Text="Mã Caesar" FontSize="30" FontWeight="Bold"/>
+                                    <TextBlock Text="Dịch chuyển ký tự A–Z theo shift bạn nhập." FontSize="14" Opacity="0.75"/>
+                                </StackPanel>
+
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="Shift (0–25)" FontWeight="SemiBold" FontSize="16"/>
+
+                                    <Grid ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0"
+                                                Width="38" Height="38"
+                                                Background="Transparent"
+                                                CornerRadius="8"
+                                                Padding="6"
+                                                VerticalAlignment="Center"
+                                                Margin="0,0,10,0">
+                                            <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" Opacity="0.85" FontSize="16"/>
+                                        </Border>
+
+                                        <TextBox x:Name="Caesar_Shift"
+                                                 Grid.Column="1"
+                                                 PlaceholderText="Ví dụ: 3"
+                                                 Style="{StaticResource InputBox}"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="Văn bản (Plaintext / Cipher)" FontSize="16" FontWeight="SemiBold"/>
+
+                                    <Border Style="{StaticResource CardStyle}">
+                                        <TextBox x:Name="Caesar_Input"
+                                                 AcceptsReturn="True"
+                                                 TextWrapping="Wrap"
+                                                 Height="150"
+                                                 Style="{StaticResource InputBox}"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Button Style="{StaticResource PrimaryButton}" Click="Caesar_Encrypt_Click">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets"/>
+                                            <TextBlock Text="Mã hóa"/>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Style="{StaticResource PrimaryButton}" Click="Caesar_Decrypt_Click">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets"/>
+                                            <TextBlock Text="Giải mã"/>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Style="{StaticResource PrimaryButton}" Click="Caesar_Clear_Click">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets"/>
+                                            <TextBlock Text="Xóa"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+
+                                <TextBlock Text="Kết quả" FontWeight="SemiBold" FontSize="16"/>
+                                <Border Style="{StaticResource CardStyle}">
+                                    <TextBox x:Name="Caesar_Output"
+                                             AcceptsReturn="True"
+                                             TextWrapping="Wrap"
+                                             Height="180"
+                                             Style="{StaticResource InputBox}"
+                                             IsReadOnly="True"/>
+                                </Border>
+
+                                <TextBlock x:Name="Caesar_Status"
+                                           FontSize="14"
+                                           Opacity="0.8"
+                                           Margin="4,6,0,0"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+
+                    <Grid x:Name="Page_About" Visibility="Collapsed">
+                        <StackPanel Spacing="24" HorizontalAlignment="Center" MaxWidth="700" Padding="40">
+                            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                                <muxc:SymbolIcon Symbol="Contact" />
+                                <TextBlock Text="Giới thiệu Encritical"
+                                           FontSize="34"
+                                           FontWeight="Bold"/>
+                            </StackPanel>
+                            <TextBlock Text="Ứng dụng Encritical được phát triển nhằm hỗ trợ học tập và mô phỏng các thuật toán mã hóa cơ bản như Playfair và RSA."
+                                       FontSize="18"
+                                       TextAlignment="Center"
+                                       Opacity="0.85"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="Nhóm phát triển"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,10,0,0"/>
+                            <StackPanel Spacing="14">
+
+                                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                    <Border Width="48" Height="48" CornerRadius="24">
+                                        <Image Source="/Assets/team/tam.jpg" Width="48" Height="48" Stretch="UniformToFill"/>
+                                    </Border>
+                                    <TextBlock Text="Nguyễn Đình Tâm — 23521389" FontSize="18" VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                    <Border Width="48" Height="48" CornerRadius="24">
+                                        <Image Source="/Assets/team/thang.jpg" Width="48" Height="48" Stretch="UniformToFill"/>
+                                    </Border>
+                                    <TextBlock Text="Huỳnh Lê Đại Thắng — 23521422" FontSize="18" VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                    <Border Width="48" Height="48" CornerRadius="24">
+                                        <Image Source="/Assets/team/thai.jpg" Width="48" Height="48" Stretch="UniformToFill"/>
+                                    </Border>
+                                    <TextBlock Text="Bùi Ngọc Thái — 23521412" FontSize="18" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
                 </Grid>
-            </NavigationView.Content>
-        </NavigationView>
+            </muxc:NavigationView.Content>
+        </muxc:NavigationView>
     </Grid>
 </Window>

@@ -40,6 +40,8 @@ namespace Encritical
             Page_Playfair.Visibility = Visibility.Collapsed;
             Page_RSA.Visibility = Visibility.Collapsed;
             Page_About.Visibility = Visibility.Collapsed;
+            Page_Vigenere.Visibility = Visibility.Collapsed;
+            Page_Caesar.Visibility = Visibility.Collapsed;
 
             Grid shown = null;
             switch (tag)
@@ -47,6 +49,8 @@ namespace Encritical
                 case "dashboard": Page_Dashboard.Visibility = Visibility.Visible; shown = Page_Dashboard; break;
                 case "playfair": Page_Playfair.Visibility = Visibility.Visible; shown = Page_Playfair; break;
                 case "rsa": Page_RSA.Visibility = Visibility.Visible; shown = Page_RSA; break;
+                case "vigenere": Page_Vigenere.Visibility = Visibility.Visible; shown = Page_Vigenere; break;
+                case "caesar": Page_Caesar.Visibility = Visibility.Visible; shown = Page_Caesar; break;
                 case "about": Page_About.Visibility = Visibility.Visible; shown = Page_About; break;
                 default: Page_Dashboard.Visibility = Visibility.Visible; shown = Page_Dashboard; break;
             }
@@ -94,6 +98,8 @@ namespace Encritical
 
         private void OpenPlayfair_Click(object sender, RoutedEventArgs e) => NavView.SelectedItem = NV_Playfair;
         private void OpenRSA_Click(object sender, RoutedEventArgs e) => NavView.SelectedItem = NV_RSA;
+        private void OpenVigenere_Click(object sender, RoutedEventArgs e) => NavView.SelectedItem = NV_Vigenere;
+        private void OpenCaesar_Click(object sender, RoutedEventArgs e) => NavView.SelectedItem = NV_Caesar;
 
         private void PF_Encrypt_Click(object sender, RoutedEventArgs e)
         {
@@ -260,7 +266,6 @@ namespace Encritical
         {
             try
             {
-                RSA_Status.Text = "Đang tạo khóa...";
                 RSA_Generate.IsEnabled = false;
                 RSA_Progress.Visibility = Visibility.Visible;
                 RSA_Progress.IsActive = true;
@@ -273,11 +278,9 @@ namespace Encritical
                 RSA_E.Text = kp.PublicE.ToString();
                 RSA_D.Text = kp.PrivateD.ToString();
                 RSA_N.Text = kp.N.ToString();
-                RSA_Status.Text = $"Tạo xong ({bits} bits).";
             }
             catch (Exception ex)
             {
-                RSA_Status.Text = "Lỗi: " + ex.Message;
             }
             finally
             {
@@ -294,18 +297,15 @@ namespace Encritical
                 if (!BigInteger.TryParse(RSA_E.Text?.Trim(), out var ePub) ||
                     !BigInteger.TryParse(RSA_N.Text?.Trim(), out var n))
                 {
-                    RSA_Status.Text = "Nhập khóa public (e,n) hợp lệ.";
                     return;
                 }
 
                 var plain = RSA_Plain.Text ?? "";
                 var base64 = RSAHelper.EncryptStringToBase64(plain, ePub, n);
                 RSA_Cipher.Text = base64;
-                RSA_Status.Text = "Mã hóa xong.";
             }
             catch (Exception ex)
             {
-                RSA_Status.Text = "Lỗi: " + ex.Message;
             }
         }
 
@@ -316,7 +316,6 @@ namespace Encritical
                 if (!BigInteger.TryParse(RSA_D.Text?.Trim(), out var d) ||
                     !BigInteger.TryParse(RSA_N.Text?.Trim(), out var n))
                 {
-                    RSA_Status.Text = "Nhập khóa private (d,n) hợp lệ.";
                     return;
                 }
 
@@ -330,18 +329,86 @@ namespace Encritical
                     XamlRoot = this.Content.XamlRoot
                 };
                 _ = dlg.ShowAsync();
-                RSA_Status.Text = "Giải mã xong.";
             }
             catch (Exception ex)
             {
-                RSA_Status.Text = "Lỗi: " + ex.Message;
             }
         }
 
         private void RSA_Clear_Click(object sender, RoutedEventArgs e)
         {
             RSA_Bits.SelectedIndex = 0;
-            RSA_E.Text = ""; RSA_D.Text = ""; RSA_N.Text = ""; RSA_Plain.Text = ""; RSA_Cipher.Text = ""; RSA_Status.Text = "";
+            RSA_E.Text = ""; RSA_D.Text = ""; RSA_N.Text = ""; RSA_Plain.Text = ""; RSA_Cipher.Text = "";
+        }
+
+        private void Vigenere_Encrypt_Click(object sender, RoutedEventArgs e)
+        {
+            var plain = Vigenere_Input.Text ?? "";
+            var key = Vigenere_Key.Text ?? "";
+            try
+            {
+                var cipher = Vigenere.Encrypt(plain, key, useRemoveDiacritics: true);
+                Vigenere_Output.Text = cipher;
+            }
+            catch (Exception ex)
+            {
+                Vigenere_Status.Text = "Lỗi: " + ex.Message;
+            }
+        }
+
+        private void Vigenere_Decrypt_Click(object sender, RoutedEventArgs e)
+        {
+            var cipher = Vigenere_Input.Text ?? "";
+            var key = Vigenere_Key.Text ?? "";
+            try
+            {
+                var plain = Vigenere.Decrypt(cipher, key, useRemoveDiacritics: true);
+                Vigenere_Output.Text = plain;
+            }
+            catch (Exception ex)
+            {
+                Vigenere_Status.Text = "Lỗi: " + ex.Message;
+            }
+        }
+
+        private void Vigenere_Clear_Click(object sender, RoutedEventArgs e)
+        {
+            Vigenere_Key.Text = "";
+            Vigenere_Input.Text = "";
+            Vigenere_Output.Text = "";
+            Vigenere_Status.Text = "";
+        }
+
+        private void Caesar_Encrypt_Click(object sender, RoutedEventArgs e)
+        {
+            if (!int.TryParse(Caesar_Shift.Text, out int s))
+            {
+                Caesar_Status.Text = "Shift không hợp lệ!";
+                return;
+            }
+
+            Caesar_Output.Text = Caesar.Encrypt(Caesar_Input.Text, s);
+            Caesar_Status.Text = "Đã mã hóa.";
+        }
+
+        private void Caesar_Decrypt_Click(object sender, RoutedEventArgs e)
+        {
+            if (!int.TryParse(Caesar_Shift.Text, out int s))
+            {
+                Caesar_Status.Text = "Shift không hợp lệ!";
+                return;
+            }
+
+            Caesar_Output.Text = Caesar.Decrypt(Caesar_Input.Text, s);
+            Caesar_Status.Text = "Đã giải mã.";
+        }
+
+        private void Caesar_Clear_Click(object sender, RoutedEventArgs e)
+        {
+            Caesar_Shift.Text = "";
+            Caesar_Input.Text = "";
+            Caesar_Output.Text = "";
+            Caesar_Status.Text = "";
         }
     }
 }
